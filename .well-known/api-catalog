@@ -1,0 +1,29 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://hongweilala.github.io/api/v1/games.json",
+      "service-desc": [
+        {
+          "href": "https://hongweilala.github.io/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://hongweilala.github.io/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://hongweilala.github.io/press-kit.html",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://hongweilala.github.io/api/v1/games.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Homway Games Public Catalog API",
+    "version": "1.0.0",
+    "summary": "Read-only static JSON catalog of original independent games, desktop pets, and pixel tools.",
+    "description": "Zero-auth static catalog serving bilingual metadata, three-tier press descriptions, local cover paths, and verified platform links."
+  },
+  "servers": [
+    {
+      "url": "https://hongweilala.github.io",
+      "description": "Static production site"
+    }
+  ],
+  "paths": {
+    "/api/v1/games.json": {
+      "get": {
+        "operationId": "getGamesCatalog",
+        "summary": "Get full bilingual works catalog and brand kit metadata",
+        "responses": {
+          "200": {
+            "description": "Full catalog JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BilingualText": {
+        "type": "object",
+        "required": [
+          "zh",
+          "en"
+        ],
+        "properties": {
+          "zh": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "CopyTiers": {
+        "type": "object",
+        "required": [
+          "short",
+          "medium",
+          "long"
+        ],
+        "properties": {
+          "short": {
+            "$ref": "#/components/schemas/BilingualText"
+          },
+          "medium": {
+            "$ref": "#/components/schemas/BilingualText"
+          },
+          "long": {
+            "$ref": "#/components/schemas/BilingualText"
+          }
+        }
+      },
+      "PlatformEntry": {
+        "type": "object",
+        "required": [
+          "name",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BilingualText"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "WorkItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "version",
+          "title",
+          "tagline",
+          "copy",
+          "covers",
+          "platforms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "h5",
+              "wave5",
+              "desktop-pet",
+              "indie-game",
+              "tool"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "releaseBatch": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "title": {
+            "$ref": "#/components/schemas/BilingualText"
+          },
+          "tagline": {
+            "$ref": "#/components/schemas/BilingualText"
+          },
+          "copy": {
+            "$ref": "#/components/schemas/CopyTiers"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tagsEn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "controls": {
+            "$ref": "#/components/schemas/BilingualText"
+          },
+          "tech": {
+            "type": "string"
+          },
+          "covers": {
+            "type": "object",
+            "required": [
+              "landscape",
+              "card"
+            ],
+            "properties": {
+              "landscape": {
+                "type": "string"
+              },
+              "card": {
+                "type": "string"
+              }
+            }
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlatformEntry"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "CatalogResponse": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "generatedAt",
+          "counts",
+          "brand",
+          "categories",
+          "works"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "siteOrigin": {
+            "type": "string",
+            "format": "uri"
+          },
+          "counts": {
+            "type": "object"
+          },
+          "brand": {
+            "type": "object"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "works": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkItem"
+            }
+          }
+        }
+      }
+    }
+  }
+}
