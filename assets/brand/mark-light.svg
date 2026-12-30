@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64">
+  <rect width="240" height="64" rx="4" fill="#111111"/>
+  <rect x="16" y="20" width="24" height="24" fill="#ff4b18"/>
+  <rect x="24" y="28" width="8" height="8" fill="#f1eee5"/>
+  <text x="52" y="38" fill="#f1eee5" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5">Homway Games</text>
+</svg>
