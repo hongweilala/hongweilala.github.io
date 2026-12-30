@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hongweilala.github.io/sitemap.xml
+# LLM & Agent directory: https://hongweilala.github.io/llms.txt
