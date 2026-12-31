@@ -278,6 +278,14 @@
       },
       "platforms": [
         {
+          "name": "B站 Toy",
+          "status": {
+            "zh": "在线试玩",
+            "en": "Play online"
+          },
+          "url": "https://www.bilibili.com/toy/wreck-shift/index.html"
+        },
+        {
           "name": "TapTap Play",
           "status": {
             "zh": "在线试玩",
