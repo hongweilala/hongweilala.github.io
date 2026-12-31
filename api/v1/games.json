@@ -161,7 +161,7 @@
     {
       "id": "paw-auction",
       "category": "h5",
-      "version": "v1.0",
+      "version": "v2.0",
       "releaseBatch": "2026-12",
       "featured": true,
       "title": {
@@ -234,7 +234,7 @@
     {
       "id": "wreck-shift",
       "category": "h5",
-      "version": "v2.1",
+      "version": "v2.2",
       "releaseBatch": "2026-12",
       "featured": true,
       "title": {
